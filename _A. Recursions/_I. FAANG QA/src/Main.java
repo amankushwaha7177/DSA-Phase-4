@@ -5,8 +5,10 @@ public class Main {
     public static void main(String[] args) {
         int n =4;
 
-        List<List<String>> ans = new ArrayList<>();
+        List<List<String>> ans = new ArrayList<>();  // List<List<String>> is expected return
         List<StringBuilder> board = new ArrayList<>();
+        // but StringBuilder is best way to modify string as compare to string
+        // so we will store board with StringBuilder then convert it in string while putting board in ans.
 
         for(int i=0; i<= n-1; i++){ // for each row
             StringBuilder s  = new StringBuilder();
