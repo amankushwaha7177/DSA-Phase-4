@@ -18,8 +18,8 @@ public class Main {
 
         } // ["....",   "....",  "....",   "...."]
 
+        System.out.println(ans.toString());
         fun(0, board, ans, n);
-
         System.out.println(ans);
     }
 
