@@ -16,9 +16,9 @@ public class Main {
             }
             board.add(s);
 
-        } // ["....",   "....",  "....",   "...."]
+        }
 
-        System.out.println(ans.toString());
+        System.out.println(board);   // ["....",   "....",  "....",   "...."]
         fun(0, board, ans, n);
         System.out.println(ans);
     }
