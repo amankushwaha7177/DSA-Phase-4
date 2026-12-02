@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class Main {
+public class Optimal {
     public static void main(String[] args) {
         int n =4;
 
@@ -21,11 +21,14 @@ public class Main {
         }
 
         System.out.println(board);   // ["....",   "....",  "....",   "...."]
-        fun(0, board, ans, n);
+
+        boolean[] downD = new boolean[2*n-1], upD = new boolean[2*n-1], horiz = new boolean[n];
+        fun(0, board, ans, n, downD, upD, horiz);
         System.out.println(ans);
     }
 
-    public static void fun(int col, List<StringBuilder> board, List<List<String>> ans, int n){
+    public static void fun(int col, List<StringBuilder> board, List<List<String>> ans, int n,
+                    boolean[] downD, boolean[] upD, boolean[] horiz){
         if(col == n){
             List<String> s = new ArrayList<>();
 
@@ -37,47 +40,21 @@ public class Main {
         }
 
         for(int row =0; row<= n-1; row++){
-            if(placementPossible(row, col, n, board) == true){
-                board.get(row).setCharAt(col, 'Q');
+            if(horiz[row] == false && downD[row+col] == false && upD[n-1+col-row] == false){
+                // if no queen present in possible attacks.
 
-                fun(col+1, board, ans, n);
+                board.get(row).setCharAt(col, 'Q');
+                horiz[row] = true;
+                downD[row+col] = true;
+                upD[n-1+col-row] = true;
+
+                fun(col+1, board, ans, n, downD, upD, horiz);
 
                 board.get(row).setCharAt(col, '.');
+                horiz[row] = false;
+                downD[row+col] = false;
+                upD[n-1+col-row] = false;
             }
         }
-    }
-
-    public static boolean placementPossible(int row, int col, int n, List<StringBuilder> board){
-        int origRow = row;
-        int origCol = col;
-
-        while(row >= 0 && col >= 0){
-            if(board.get(row).charAt(col) == 'Q'){
-                return false;
-            }
-            row--;
-            col--;
-        }
-
-        row = origRow;
-        col = origCol;
-        while(row <= n-1 && col >= 0){
-            if(board.get(row).charAt(col) == 'Q'){
-                return false;
-            }
-            row++;
-            col--;
-        }
-
-        row = origRow;
-        col = origCol;
-        while(col >= 0){
-            if(board.get(row).charAt(col) == 'Q'){
-                return false;
-            }
-            col--;
-        }
-
-        return true;
     }
 }
