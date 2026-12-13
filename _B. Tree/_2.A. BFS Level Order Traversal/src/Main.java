@@ -68,10 +68,26 @@ public class Main {
     }
 }
 
-/*
-                1
-              /   \
-             2     3
-            / \     \
-           4   5     6
+  /*
+                                    COLUMN (X-AXIS)
+                            -1          0          +1
+                             |          |           |
+            ROW 0            |        1 (0,0)       |
+                             |       /     \        |
+            ROW 1            | 2 (-1,1)     3 (1,1) |
+                             |       \     /        |
+            ROW 2            |       9 (0,2)        |
+                             |       5 (0,2)        |
+
+            Nested TreeMap:
+            {
+                -1 = { 1 = [2] },
+                0 = { 0 = [1], 2 = [5, 9] },
+                1 = { 1 = [3] }
+            }
+
+            PriorityQueue at (column 0, row 2):
+                Insert: 9, 5
+                Poll:   5, 9
+
 */
