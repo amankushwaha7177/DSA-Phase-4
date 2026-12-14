@@ -41,15 +41,19 @@ public class Main {
     public static void invert(Node root){
         if(root == null) return;
 
-        Node temp = root.left;
-        root.left = root.right;
-        root.right = temp;
+        Node temp = root.left;      //  Store the original left subtree
+        root.left = root.right;     // Swap left and right children
+        root.right = temp;          // Put original left subtree on the right
 
-        invert(root.left);
-
-        invert(root.right);
-
+        invert(root.left);          // Recursively invert the left subtree
+        invert(root.right);         // Recursively invert the right subtree
     }
+
+    /*
+    Logic :
+    1. when we swap children of root, their children also shifts side.
+    2. so if we swap every children of parent tree will be inverted.
+    */
 
     public static List<List<Integer>> levelOrder(Node root) {
         List<List<Integer>> result = new ArrayList<>();
