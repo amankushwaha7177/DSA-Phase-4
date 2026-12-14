@@ -54,15 +54,15 @@ public class Main {
         }
 
 
-        // Compare outer children:
-        // Left subtree's left child with right subtree's right child
-        boolean outer = twoTreeSameOrNot(left.left, right.left);
+        // Compare left children of both:
+        // Left subtree's left child with right subtree's left child
+        boolean checkLeft = twoTreeSameOrNot(left.left, right.left);
 
-        // Compare inner children:
-        // Left subtree's right child with right subtree's left child
-        boolean inner = twoTreeSameOrNot(left.right, right.right);
+        // Compare right children of both:
+        // Left subtree's right child with right subtree's right child
+        boolean checkRight = twoTreeSameOrNot(left.right, right.right);
 
-        return outer && inner;
+        return checkLeft && checkRight;
     }
 }
 
