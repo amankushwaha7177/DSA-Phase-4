@@ -50,11 +50,8 @@ public class Main {
     }
 
     /*
-    Logic :
-    1. when we swap children of root, their children also shifts side.
-    2. so if we swap every children of parent tree will be inverted.
+    Invert Logic : swap both child of every parent
     */
-
     public static List<List<Integer>> levelOrder(Node root) {
         List<List<Integer>> result = new ArrayList<>();
 
