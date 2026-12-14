@@ -33,10 +33,10 @@ public class Main {
         root.right.right = new Node(4);
 
         // Traversals
-        System.out.print("Level Order: "+ twoTreeSameOrNot(root.left, root.right));
+        System.out.print("Level Order: "+ identical(root.left, root.right));
     }
 
-    public static boolean twoTreeSameOrNot(Node left, Node right){
+    public static boolean identical(Node left, Node right){
         if(left == null && right == null) {  // BC : need to stop
             return true;
         }
@@ -56,11 +56,11 @@ public class Main {
 
         // Compare left children of both:
         // Left subtree's left child with right subtree's left child
-        boolean checkLeft = twoTreeSameOrNot(left.left, right.left);
+        boolean checkLeft = identical(left.left, right.left);
 
         // Compare right children of both:
         // Left subtree's right child with right subtree's right child
-        boolean checkRight = twoTreeSameOrNot(left.right, right.right);
+        boolean checkRight = identical(left.right, right.right);
 
         return checkLeft && checkRight;
     }
