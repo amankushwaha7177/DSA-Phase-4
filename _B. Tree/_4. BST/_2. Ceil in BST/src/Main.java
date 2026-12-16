@@ -29,7 +29,7 @@ public class Main {
         while(root != null){
             if(root.data == x){
                 ceil = root.data;
-                break;
+                return ceil;
             }
 
             else if(root.data > x){
