@@ -11,8 +11,8 @@ public class Main {
         }
     }
 
-    public Node ans = null;
-    public int lca(Node root, Node p, Node q){
+    public static Node ans = null;
+    public static int lca(Node root, Node p, Node q){
         if(root == null){
             return 0;
         }
@@ -47,5 +47,8 @@ public class Main {
         root.right = new Node(15);
         root.right.left = new Node(9);
         root.right.right = new Node(20);
+
+        lca(root, root.right.left, root.right.right);
+        System.out.println(ans.data);
     }
 }
