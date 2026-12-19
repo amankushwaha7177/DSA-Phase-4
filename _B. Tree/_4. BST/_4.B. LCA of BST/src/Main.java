@@ -11,27 +11,24 @@ public class Main {
         }
     }
 
-    public Node ans = null;
-    public int lca(Node root, Node p, Node q){
-        if(root == null){
-            return 0;
+    public static Node ans = null;
+    public static Node lca(Node root, Node p, Node q){
+        while(root != null){
+            if(p.data < root.data && q.data < root.data){ // both are at left side
+                root = root.left;
+            }
+
+            else if(p.data > root.data && q.data > root.data){ // both are at right side
+                root = root.right;
+            }
+
+            else{            // both separating in 2 direction - this is the LCA
+                ans = root;  // when p < root < q    |    p > root > q    |   p == root or q == root
+                return ans;
+            }
         }
 
-        int left = lca(root.left, p, q);
-        int right = lca(root.right, p, q);
-
-        int itself = 0;
-        if(root == p || root == q){
-            itself = 1;
-        }
-
-        int total = left + itself + right;
-        if(total == 2 && ans == null){   // in recursion we are going bottom to top so first node that
-            ans = root;                  // has both p,q will be lca. Going more top will give incrrect node.
-        }                                // so we will not override our ans by top node because they will also
-        // have these 2 as children too.
-
-        return total;
+        return ans;
     }
 
     public static void main(String[] args) {
@@ -47,5 +44,8 @@ public class Main {
         root.right = new Node(15);
         root.right.left = new Node(9);
         root.right.right = new Node(20);
+
+        lca(root, root.right.left, root.right.right);
+        System.out.println(ans.data);
     }
 }
