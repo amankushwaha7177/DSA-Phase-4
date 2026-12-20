@@ -45,7 +45,7 @@ class BSTIterator {
     public int before() {
         Node popped = s.pop();
         if (popped.left != null) {
-            pushAllLeft(popped.left);
+            pushAllRight(popped.left);
         }
 
         return popped.data;
@@ -58,6 +58,37 @@ class BSTIterator {
 }
 
 public class Main{
+
+    public static boolean check2Sum(BSTIterator.Node root, int k){
+        BSTIterator it1 = new BSTIterator();
+        it1.pushAllLeft(root);
+//        System.out.println(it.hasNext());
+//        System.out.println(it.next());
+
+
+        BSTIterator it2 = new BSTIterator();
+        it2.pushAllRight(root);
+//        System.out.println(it2.hasBefore());
+//        System.out.println(it2.before());
+
+        int a = it1.next();
+        int b = it2.before();
+
+        while(a < b){       // when a > b means we crossed limits of pointers.
+            int sum = a + b;
+            if(sum == 10){
+                return true;
+            }
+            else if( sum < 10){
+                a = it1.next();
+            }
+            else{
+                b = it2.before();
+            }
+        }
+
+        return false;
+    }
     public static void main(String[] args) {
         /*
                    7
@@ -73,16 +104,9 @@ public class Main{
         root.right.left = new BSTIterator.Node(9);
         root.right.right = new BSTIterator.Node(20);
 
-        BSTIterator it = new BSTIterator();
-        it.pushAllLeft(root);
-        System.out.println(it.hasNext());
-        System.out.println(it.next());
+        System.out.println(check2Sum(root, 10));
 
 
-        BSTIterator it2 = new BSTIterator();
-        it2.pushAllRight(root);
-        System.out.println(it2.hasBefore());
-        System.out.println(it2.before());
     }
 }
 

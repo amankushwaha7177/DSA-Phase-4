@@ -45,7 +45,7 @@ class BSTIterator {
     public int before() {
         Node popped = s.pop();
         if (popped.left != null) {
-            pushAllLeft(popped.left);
+            pushAllRight(popped.left);
         }
 
         return popped.data;
