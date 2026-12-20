@@ -35,8 +35,8 @@ public class Main {
         int leftHeight = depth(root.left);
         int rightHeight = depth(root.right);
 
-        int diameter = leftHeight + 1 + rightHeight;
-        ans = Math.max(diameter, ans);
+            int diameter = leftHeight + 1 + rightHeight;
+            ans = Math.max(diameter, ans);
 
         return 1 + Math.max(leftHeight, rightHeight);
     }
