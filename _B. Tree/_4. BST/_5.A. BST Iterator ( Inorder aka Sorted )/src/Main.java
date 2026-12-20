@@ -1,40 +1,43 @@
 import java.util.Stack;
 
-public class Main {
-    static class Node {
-        int data;
-        Node left;
-        Node right;
+class BSTIterator {
+     static class Node {
+         int data;
+         Node left;
+         Node right;
 
-        Node(int data) {
-            this.data = data;
-            this.left = null;
-            this.right = null;
-        }
-    }
+         Node(int data) {
+             this.data = data;
+             this.left = null;
+             this.right = null;
+         }
+     }
 
-    public Stack<Node> s = new Stack<>();
+     public Stack<Node> s = new Stack<>();
 
-    public void pushAllLeft(Node root){
-        while(root != null){
-            s.push(root);
-            root = root.left;
-        }
-    }
+     public void pushAllLeft(Node root) {
+         while (root != null) {
+             s.push(root);
+             root = root.left;
+         }
+     }
 
-    public int next() {
-        Node popped = s.pop();
-        if(popped.right != null){
-            pushAllLeft(popped.right);
-        }
+     public int next() {
+         Node popped = s.pop();
+         if (popped.right != null) {
+             pushAllLeft(popped.right);
+         }
 
-        return popped.data;
-    }
+         return popped.data;
+     }
 
-    public boolean hasNext() {
-        return !s.isEmpty();
-    }
+     public boolean hasNext() {
+         return !s.isEmpty();
+     }
 
+ }
+
+ public class Main{
     public static void main(String[] args) {
         /*
                    7
@@ -44,13 +47,13 @@ public class Main {
                     9  20
          Inorder: [3, 7, 9, 15, 20]
         */
-        Node root = new Node(7);
-        root.left = new Node(3);
-        root.right = new Node(15);
-        root.right.left = new Node(9);
-        root.right.right = new Node(20);
+        BSTIterator.Node root = new BSTIterator.Node(7);
+        root.left = new BSTIterator.Node(3);
+        root.right = new BSTIterator.Node(15);
+        root.right.left = new BSTIterator.Node(9);
+        root.right.right = new BSTIterator.Node(20);
 
-        Main it = new Main();
+        BSTIterator it = new BSTIterator();
         it.pushAllLeft(root);
 
         System.out.println(it.hasNext());
